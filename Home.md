@@ -5,3 +5,5 @@ Communication between the devices uses HTTP requests and JSON strings. After the
 _More information about the framework can be found on the wiki page of the framework._
 
 This app is especially useful if you are using microcontrollers or other small devices such as the Raspberry Pi for smart home automation.
+
+This App supports Philips Hue
