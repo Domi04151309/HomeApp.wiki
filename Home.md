@@ -6,4 +6,4 @@ _More information about the framework can be found on the wiki page of the frame
 
 This app is especially useful if you are using microcontrollers or other small devices such as the Raspberry Pi for smart home automation.
 
-This App supports Philips Hue
+This App supports Philips Hue.
