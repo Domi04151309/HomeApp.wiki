@@ -1,3 +1,7 @@
+### What is that?
+The SimpleHome API is an easy to use API for devices like Arduinos or Raspberry Pis.  
+Communication between the devices uses HTTP requests and JSON strings. After the commanding device has send a HTTP request to the smart home device, the smart home device sends back a JSON string containing the information the app needs.  
+
 ### List of Commands
 On your smart home device, you have to respond to requests for `commands` with a string as follows:
 ```
