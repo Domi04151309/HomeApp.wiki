@@ -1,7 +1,7 @@
 ### List of Devices
 You can add devices with their Internet address in the app.  
 If you want to edit the raw JSON string, you have to create the string as follows:
-```
+```json
 {
   "devices": {
     "randomdeviceid": {
