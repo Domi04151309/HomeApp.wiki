@@ -4,7 +4,7 @@ Communication between the devices uses HTTP requests and JSON strings. After the
 
 ### List of Commands
 On your smart home device, you have to respond to requests for `commands` with a string as follows:
-```
+```json
 {
   "commands": {
     "example": {
@@ -19,7 +19,7 @@ The list entry will be generated with the title `Title of the command` and the s
 
 ### Command Execution
 This second request should be answered with a string like this:
-```
+```json
 {
   "toast": "This is the feedback!"
 }
