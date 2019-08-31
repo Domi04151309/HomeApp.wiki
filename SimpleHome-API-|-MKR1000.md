@@ -1,6 +1,7 @@
 ### About This Example
 This example lets you turn the built-in LED on and off.  
 Do not forget to enter your SECRET_SSID and SECRET_PASS.  
+Code for device discovery is not included.  
 
 ### Code
 ```c++
