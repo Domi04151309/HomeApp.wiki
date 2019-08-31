@@ -1,12 +1,14 @@
 ### About This Example
 This example lets you turn the built-in LED on and off.  
 Do not forget to enter your SECRET_SSID and SECRET_PASS.  
+Code for device discovery is included.  
 
 ### Code
 ```c++
 #include <ESP8266WiFi.h>
 #include <WiFiClient.h>
 #include <ESP8266WebServer.h>
+#include <ESP8266SSDP.h>
 
 String commands = "{\"commands\":{\"on\":{\"title\":\"Turn on the LED\",\"summary\":\"Turns on the on-board LED\"},\"off\":{\"title\":\"Turn off the LED\",\"summary\":\"Turns off the on-board LED\"}}}";
 String toastOn = "{\"toast\":\"Turned on the LED\"}";
@@ -60,7 +62,23 @@ void setup() {
   server.on("/commands", handleCommands);
   server.on("/on", handleOn);
   server.on("/off", handleOff);
+  server.on("/description.xml", HTTP_GET, []() {
+    SSDP.schema(server.client());
+  });
   server.begin();
+
+  SSDP.setSchemaURL("description.xml");
+  SSDP.setHTTPPort(80);
+  SSDP.setName("ESP8266 LED");
+  SSDP.setSerialNumber("0");
+  SSDP.setURL("commands");
+  SSDP.setModelName("SimpleHome");
+  SSDP.setModelNumber("0");
+  SSDP.setModelURL("https://domi04151309.github.io/Android/HomeApp");
+  SSDP.setManufacturer("none");
+  SSDP.setManufacturerURL("about:blank");
+  SSDP.setDeviceType("upnp:rootdevice");
+  SSDP.begin();
   digitalWrite(LED_BUILTIN, 1);
 }
 
