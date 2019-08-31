@@ -2,6 +2,10 @@
 The SimpleHome API is an easy to use API for devices like Arduinos or Raspberry Pis.  
 Communication between the devices uses HTTP requests and JSON strings. After the commanding device has send a HTTP request to the smart home device, the smart home device sends back a JSON string containing the information the app needs.  
 
+### Device Discovery
+If implemented by the developer, it is possible to discover a compatible device using the Simple Service Discovery Protocol (SSDP), which is part of UPnP.  
+If the responses contain `SimpleHome`, it is considered to be a compatible device.  
+
 ### List of Commands
 On your smart home device, you have to respond to requests for `commands` with a string as follows:
 ```json
