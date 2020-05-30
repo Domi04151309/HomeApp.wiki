@@ -30,3 +30,9 @@ This second request should be answered with a string like this:
 ```
 
 This will show the user a toast with the message `This is the feedback!`.
+
+### Planned features
+| Feature | Description |
+| --- | --- |
+|`mode` | Different modes for commands like `submenu`, `toggle`, `slider`, `website` and so on |
+|`icon` | Different icons for commands like `phone`, `lamp`, `computer`, `tv` and so on |
