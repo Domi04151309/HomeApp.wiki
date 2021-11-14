@@ -31,6 +31,14 @@ This second request should be answered with a string like this:
 
 This will show the user a toast with the message `This is the feedback!`.
 
+You can also add the optional parameter `refresh`, to refresh the command list after execution as seen with the example below.
+```json
+{
+  "toast": "This is the feedback!",
+  "refresh": true
+}
+```
+
 ### Planned features
 | Feature | Description |
 | --- | --- |
