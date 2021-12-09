@@ -1,13 +1,38 @@
-### What is that?
+## What is that?
 The SimpleHome API is an easy to use API for devices like Arduinos or Raspberry Pis.  
+
 Communication between the devices uses HTTP requests and JSON strings. After the commanding device has send a HTTP request to the smart home device, the smart home device sends back a JSON string containing the information the app needs.  
 
-### Device Discovery
+## Device Discovery
+### UPnP (SSDP)
 If implemented by the developer, it is possible to discover a compatible device using the Simple Service Discovery Protocol (SSDP), which is part of UPnP.  
-If the responses contain `SimpleHome`, it is considered to be a compatible device.  
+If the responses contain `SimpleHome`, it is considered to be a compatible device.
 
-### List of Commands
-On your smart home device, you have to respond to requests for `commands` with a string as follows:
+### mDNS (Zeroconf/Bonjour)
+HomeApp finds devices that announce the `_simplehome._tcp` mDNS service type.
+
+The optional `url` TXT record parameter can be used to configure a custom URL for the service.
+Specifying the url lets you announce multiple services on the same host.
+
+#### Example configuration
+You can use the [avahi daemon](http://avahi.org/) to announce a SimpleHome service for autodiscovery with the following configuration file:
+
+```
+<?xml version="1.0"?>
+<service-group>
+  <name>Lamps for HomeApp</name>
+  <service protocol="ipv4">
+    <type>_simplehome._tcp</type>
+    <port>80</port>
+    <txt-record>url=http://simpleapi-homeapp.example.org/</txt-record>
+  </service>
+</service-group>
+```
+
+HomeApp will create a new device with title "Lamp for HomeApp" and URL `http://simpleapi-homeapp.example.org/`. If the service has no TXT record, it will use the IP address of the device: `http://192.168.23.42/`.
+
+## List of Commands
+On your smart home device, you have to respond to HTTP requests for path `commands` with a string as follows:
 ```json
 {
   "commands": {
@@ -19,9 +44,9 @@ On your smart home device, you have to respond to requests for `commands` with a
 }
 ```
 
-The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a request for `example` will be sent.  
+The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a HTTP request for URL `example` will be sent.  
 
-### Command Execution
+## Command Execution
 This second request should be answered with a string like this:
 ```json
 {
@@ -39,7 +64,7 @@ You can also add the optional parameter `refresh`, to refresh the command list a
 }
 ```
 
-### Planned features
+## Planned features
 | Feature | Description |
 | --- | --- |
 |`mode` : String | Different modes for commands like `submenu`, `toggle`, `slider`, `website` and so on |
