@@ -16,6 +16,21 @@ If you want to edit the raw JSON string, you have to create the string as follow
 
 This will generate a device with the name `New Device` and the address `http://127.0.0.1/`. Please note that the properties `mode` and `icon` are case-sensitive. The ID is used internally and can be chosen freely.
 
+## `icon`
+Supported values for `icon`:
+- `Lamp` 
+- `Laptop` 
+- `Phone` 
+- `Raspberry Pi` 
+- `Router` 
+- `Speaker` 
+- `Stack` 
+- `Tablet` 
+- `Thermometer` 
+- `TV` 
+
+See [Global#getIcon](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/helpers/Global.kt).
+
 ## `mode`
 Supported values for `mode`:
 
@@ -28,4 +43,4 @@ Supported values for `mode`:
 - `Tasmota`
 - `Website`
 
-See [MainActivity#handleLevelOne](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/activities/MainActivity.kt)
+See [MainActivity#handleLevelOne](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/activities/MainActivity.kt).
