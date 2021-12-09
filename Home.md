@@ -7,7 +7,7 @@ _More information about the API can be found on the wiki page "[[SimpleHome API]
 This app is especially useful if you are using microcontrollers or other small devices such as the Raspberry Pi for smart home automation.
 
 ## Supported devices
-- Philips [[Hue API (v1)]]
+- Philips Hue Bridge ([[Hue API (v1)]])
 - [[Node RED Dashboard]]
 - [[Shelly]] relays
 - [[SimpleHome API]] based devices
