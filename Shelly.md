@@ -15,9 +15,9 @@ Shelly cloud functionality is not required. All communication is done via the lo
 ## Tested devices
 These devices are confirmed to work with HomeApp:
 
-- Shelly (original relay)
+- Shelly 1
 - Shelly Plug S
-- Shelly Plus 1
+- Shelly Plus 1 (v2)
 
 ## API documentation
 - v1 devices: https://shelly-api-docs.shelly.cloud/gen1/.
