@@ -1,4 +1,4 @@
-### List of Devices
+## List of Devices
 You can add devices with their Internet address in the app.  
 If you want to edit the raw JSON string, you have to create the string as follows:
 ```json
@@ -15,3 +15,17 @@ If you want to edit the raw JSON string, you have to create the string as follow
 ```
 
 This will generate a device with the name `New Device` and the address `http://127.0.0.1/`. Please note that the properties `mode` and `icon` are case-sensitive. The ID is used internally and can be chosen freely.
+
+## `mode`
+Supported values for `mode`:
+
+- `Fritz! Auto-Login`
+- `Hue API`
+- `Node-RED`
+- `SimpleHome API`
+- `Shelly Gen 1`
+- `Shelly Gen 2`
+- `Tasmota`
+- `Website`
+
+See [MainActivity#handleLevelOne](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/activities/MainActivity.kt)
