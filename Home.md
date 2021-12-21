@@ -8,6 +8,7 @@ This app is especially useful if you are using microcontrollers or other small d
 
 ## Supported devices
 - Philips Hue Bridge ([[Hue API (v1)]])
+- [[ESP Easy]]
 - [[Node RED Dashboard]]
 - [[Shelly]] relays
 - [[SimpleHome API]] based devices
