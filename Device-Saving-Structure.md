@@ -7,8 +7,8 @@ If you want to edit the raw JSON string, you have to create the string as follow
     "randomdeviceid": {
       "name": "New Device",
       "address": "http://127.0.0.1/",
-      "mode": "Normal",
-      "icon": "Phone"
+      "mode": "SimpleHome API",
+      "icon": "Display"
     }
   }
 }
@@ -18,16 +18,16 @@ This will generate a device with the name `New Device` and the address `http://1
 
 ## `icon`
 Supported values for `icon`:
+- `Display` 
+- `Electricity` 
+- `Gauge` 
+- `Hygrometer` 
 - `Lamp` 
-- `Laptop` 
-- `Phone` 
 - `Raspberry Pi` 
 - `Router` 
 - `Speaker` 
 - `Stack` 
-- `Tablet` 
 - `Thermometer` 
-- `TV` 
 
 See [Global#getIcon](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/helpers/Global.kt).
 
