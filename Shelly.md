@@ -18,6 +18,7 @@ These devices are confirmed to work with HomeApp:
 - Shelly 1
 - Shelly Plug S
 - Shelly Plus 1 (v2)
+- Shelly 2.5
 
 ## API documentation
 - v1 devices: https://shelly-api-docs.shelly.cloud/gen1/.
