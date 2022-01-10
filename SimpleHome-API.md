@@ -7,6 +7,7 @@ Communication between the devices uses HTTP requests and JSON strings. After the
 ### UPnP (SSDP)
 If implemented by the developer, it is possible to discover a compatible device using the Simple Service Discovery Protocol (SSDP), which is part of UPnP.  
 If the responses contain `SimpleHome`, it is considered to be a compatible device.
+Take a look at the [Arduino Example](https://github.com/Domi04151309/HomeApp/wiki/SimpleHome-API-%7C-ESP8266) to see how it can be implemented.
 
 ### mDNS (Zeroconf/Bonjour)
 HomeApp finds devices that announce the `_simplehome._tcp` mDNS service type.
@@ -38,13 +39,28 @@ On your smart home device, you have to respond to HTTP requests for path `comman
   "commands": {
     "example": {
       "title": "Title of the command",
-      "summary": "Summary of the command"
+      "summary": "Summary of the command",
+      "icon": "display"
     }
   }
 }
 ```
 
 The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a HTTP request for URL `example` will be sent.  
+
+Supported values for `icon`:
+- `Display` 
+- `Electricity` 
+- `Gauge` 
+- `Hygrometer` 
+- `Lamp` 
+- `Raspberry Pi` 
+- `Router` 
+- `Speaker` 
+- `Stack` 
+- `Thermometer` 
+
+See [Global#getIcon](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/helpers/Global.kt).
 
 ## Command Execution
 This second request should be answered with a string like this:
@@ -67,6 +83,5 @@ You can also add the optional parameter `refresh`, to refresh the command list a
 ## Planned features
 | Feature | Description |
 | --- | --- |
-|`mode` : String | Different modes for commands like `submenu`, `toggle`, `slider`, `website` and so on |
-|`data` : Object | Will provide data relevant for the mode |
-|`icon` : String | Different icons for commands like `phone`, `lamp`, `computer`, `tv` and so on |
+|`mode` : String | Different modes for commands like `action`, `switch`, `input`, `none` |
+|`data` : String | Will provide data relevant for the mode |
