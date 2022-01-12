@@ -18,7 +18,7 @@ Specifying the url lets you announce multiple services on the same host.
 #### Example configuration
 You can use the [avahi daemon](http://avahi.org/) to announce a SimpleHome service for autodiscovery with the following configuration file:
 
-```
+```xml
 <?xml version="1.0"?>
 <service-group>
   <name>Lamps for HomeApp</name>
@@ -102,12 +102,12 @@ You can also add the optional parameter `refresh`, to refresh the command list a
 
 ## User Input
 When using the modes `switch` or `input` the user input is sent as the `GET` parameter `Input` to the specified URL.
-```
-For switches:
+```shell
+# For switches:
 http://127.0.0.1/example?input=0 
 http://127.0.0.1/example?input=1 
 
-For inputs:
+# For inputs:
 http://127.0.0.1/example?input=your%20input 
 ```
 
