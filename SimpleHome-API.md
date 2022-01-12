@@ -33,14 +33,15 @@ You can use the [avahi daemon](http://avahi.org/) to announce a SimpleHome servi
 HomeApp will create a new device with title "Lamp for HomeApp" and URL `http://simpleapi-homeapp.example.org/`. If the service has no TXT record, it will use the IP address of the device: `http://192.168.23.42/`.
 
 ## List of Commands
-On your smart home device, you have to respond to HTTP requests for path `commands` with a string as follows:
+On your smart home device, you have to respond to HTTP requests for path `/commands` with a string as follows:
 ```json
 {
   "commands": {
     "example": {
       "title": "Title of the command",
       "summary": "Summary of the command",
-      "icon": "display"
+      "icon": "display",
+      "mode": "action"
     }
   }
 }
@@ -48,19 +49,38 @@ On your smart home device, you have to respond to HTTP requests for path `comman
 
 The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a HTTP request for URL `example` will be sent.  
 
-Supported values for `icon`:
-- `Display` 
-- `Electricity` 
-- `Gauge` 
-- `Hygrometer` 
-- `Lamp` 
-- `Raspberry Pi` 
-- `Router` 
-- `Speaker` 
-- `Stack` 
-- `Thermometer` 
+### Parameters
+All parameters are optional.
 
-See [Global#getIcon](https://github.com/Domi04151309/HomeApp/blob/master/app/src/main/java/io/github/domi04151309/home/helpers/Global.kt).
+| Key       | Type    | Description                                                  |
+| --------- | ------- | ------------------------------------------------------------ |
+| `title`   | String  | Title of the command                                         |
+| `summary` | String  | Summary of the command                                       |
+| `icon`    | String  | Icon of the command; See [below](#supported-values-for-icon) |
+| `mode`    | String  | Mode of the command; See [below](#supported-values-for-mode) |
+| `data`    | Boolean | Initial state for `switch` mode                              |
+
+### Supported values for `icon`
+- `clock` 
+- `display` 
+- `display alt` 
+- `electricity` 
+- `gauge` 
+- `hygrometer` 
+- `lamp` 
+- `raspberry pi` 
+- `router` 
+- `socket` 
+- `speaker` 
+- `stack` 
+- `thermometer` 
+- `webcam` 
+
+### Supported values for `mode`
+- `action` 
+- `switch` 
+- `input` 
+- `none` 
 
 ## Command Execution
 This second request should be answered with a string like this:
@@ -80,8 +100,16 @@ You can also add the optional parameter `refresh`, to refresh the command list a
 }
 ```
 
-## Planned features
-| Feature | Description |
-| --- | --- |
-|`mode` : String | Different modes for commands like `action`, `switch`, `input`, `none` |
-|`data` : String | Will provide data relevant for the mode |
+## User Input
+When using the modes `switch` or `input` the user input is sent as the `GET` parameter `Input` to the specified URL.
+```
+For switches:
+http://127.0.0.1/example?input=0 
+http://127.0.0.1/example?input=1 
+
+For inputs:
+http://127.0.0.1/example?input=your%20input 
+```
+
+## Version
+This documentation corresponds to version 1.8.1 or later.
