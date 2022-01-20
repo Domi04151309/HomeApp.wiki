@@ -17,10 +17,10 @@ The "appliance type" setting is used to determine the switch icon in the shelly 
 
 All pre-defined Shelly v2 types are supported:
 
-- lights
-- socket
-- heating
-- entertainment
+- `lights`
+- `socket`
+- `heating`
+- `entertainment`
 
 See [SimpleHome API icons](SimpleHome-API#supported-values-for-icon) for a complete list.
 
