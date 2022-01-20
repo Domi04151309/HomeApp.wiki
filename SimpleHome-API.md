@@ -61,6 +61,7 @@ All parameters are optional.
 | `data`    | Boolean | Initial state for `switch` mode                              |
 
 ### Supported values for `icon`
+- `christmas tree`
 - `clock` 
 - `display` 
 - `display alt` 
@@ -71,9 +72,10 @@ All parameters are optional.
 - `raspberry pi` 
 - `router` 
 - `socket` 
+- `schwibbogen`
 - `speaker` 
 - `stack` 
-- `thermometer` 
+- `thermometer`
 - `webcam` 
 
 ### Supported values for `mode`
