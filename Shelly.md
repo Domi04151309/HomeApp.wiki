@@ -12,6 +12,18 @@ Shelly cloud functionality is not required. All communication is done via the lo
 - Link to web interface
 - Authentication (v1 only)
 
+## Switch icons
+The "appliance type" setting is used to determine the switch icon in the shelly device view.
+
+All pre-defined Shelly v2 types are supported:
+
+- lights
+- socket
+- heating
+- entertainment
+
+See [SimpleHome API icons](SimpleHome-API#supported-values-for-icon) for a complete list.
+
 ## Tested devices
 These devices are confirmed to work with HomeApp:
 
