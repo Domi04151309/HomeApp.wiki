@@ -1,7 +1,7 @@
 ## What is that?
 The SimpleHome API is an easy to use API for devices like Arduinos or Raspberry Pis.  
 
-Communication between the devices uses HTTP requests and JSON strings. After the commanding device has send a HTTP request to the smart home device, the smart home device sends back a JSON string containing the information the app needs.  
+Communication between the devices uses HTTP GET requests and JSON strings. After the commanding device has send a HTTP request to the smart home device, the smart home device sends back a JSON string containing the information the app needs.  
 
 ## Device Discovery
 ### UPnP (SSDP)
@@ -47,18 +47,18 @@ On your smart home device, you have to respond to HTTP requests for path `/comma
 }
 ```
 
-The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a HTTP request for URL `example` will be sent.  
+The list entry will be generated with the title `Title of the command` and the summary `Summary of the command`. If you click on it, a HTTP GET request for URL `example` will be sent.  
 
 ### Parameters
 All parameters are optional.
 
-| Key       | Type    | Description                                                  |
-| --------- | ------- | ------------------------------------------------------------ |
-| `title`   | String  | Title of the command                                         |
-| `summary` | String  | Summary of the command                                       |
-| `icon`    | String  | Icon of the command; See [below](#supported-values-for-icon) |
-| `mode`    | String  | Mode of the command; See [below](#supported-values-for-mode) |
-| `data`    | Boolean | Initial state for `switch` mode                              |
+| Key       | Type    | Description                                       |
+| --------- | ------- | ------------------------------------------------- |
+| `title`   | String  | Title of the command                              |
+| `summary` | String  | Summary of the command                            |
+| `icon`    | String  | [Icon](#supported-values-for-icon) of the command |
+| `mode`    | String  | [Mode](#supported-values-for-mode) of the command |
+| `data`    | Boolean | Initial state for `switch` mode                   |
 
 ### Supported values for `icon`
 - `christmas tree`
@@ -79,10 +79,12 @@ All parameters are optional.
 - `webcam` 
 
 ### Supported values for `mode`
-- `action` 
-- `switch` 
-- `input` 
-- `none` 
+| Key      | Description                                      |
+| -------- | ------------------------------------------------ |
+| `action` | General type without parameters (default)        |
+| `switch` | Type for providing [switch actions](#user-input) |
+| `input`  | Type for handling [string inputs](#user-input)   |
+| `none`   | Read-only type for providing information         |
 
 ## Command Execution
 This second request should be answered with a string like this:
